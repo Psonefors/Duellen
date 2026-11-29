@@ -76,11 +76,17 @@ class DuellenGame extends ChangeNotifier {
   String hostIp = '', error = '', phase = 'lobby', roundMode = 'normal';
   int round = 0, questionStarted = 0;
   int countdownStarted = 0;
-  static const int countdownSeconds = 10;
+  static const int countdownSeconds = 5;
   bool earlyEnded = false;
   String winnersText = '';
   Timer? resultTimer;
-  int questionSeconds = 30;
+  int questionSeconds = 20;
+  void setQuestionSeconds(int seconds) {
+    if (phase == 'lobby' && [10, 15, 20, 25, 30].contains(seconds)) {
+      questionSeconds = seconds;
+      notifyListeners();
+    }
+  }
   QuizQuestion? current;
   List<String> presentedOptions = [];
   List<String> duelIds = [];
